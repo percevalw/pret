@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- An error raised in Python by a function that browser code awaits, for instance a DataFrame query whose database driver is missing, now reaches a `try ... except` of the browser code with its message, eg `Connection duckdb could not import a module`, instead of `Error: Exception("Connection duckdb ...")`. A JavaScript error caught by such a handler also gives its message alone when it is a plain `Error`, and keeps its type otherwise, eg `TypeError: ...`.
+
 ## v0.7.0-beta.7 (2026-11-27)
 
 - A view of `useDataFrameView` whose query fails for its filter or sort, for instance a filter that the source rejects, now reports the error as its own `queryError`. Before, the error became the error of the whole DataFrame, so every widget of that DataFrame showed it until another query cleared it.

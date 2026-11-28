@@ -267,7 +267,8 @@ var Future = _class_ ('Future', [object], {
     get set_exception() {return __get__(this, function(self, err) {
         if (self.done()) return false;
         self._state = self.FINISHED;
-        self._exception = err instanceof Error ? err : new Error(String(err));
+        // A Python exception gives its message, String would give its repr, eg Exception(...)
+        self._exception = err instanceof Error ? err : new Error(err && err.__str__ ? err.__str__() : String(err));
         self._reject(self._exception);
         return true;
     });},
