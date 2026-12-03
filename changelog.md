@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## v0.7.0-beta.8 (2026-12-03)
 
 - An error raised in Python by a function that browser code awaits, for instance a DataFrame query whose database driver is missing, now reaches a `try ... except` of the browser code with its message, eg `Connection duckdb could not import a module`, instead of `Error: Exception("Connection duckdb ...")`. A JavaScript error caught by such a handler also gives its message alone when it is a plain `Error`, and keeps its type otherwise, eg `TypeError: ...`.
 
